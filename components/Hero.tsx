@@ -87,7 +87,7 @@ export default function Hero() {
               <span>Get in Touch</span>
             </a>
             <a
-              href="/Resume_2026.pdf"
+              href="/Manoj_Khatri_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 text-white font-semibold rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-0.5"

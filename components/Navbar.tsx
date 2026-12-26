@@ -52,7 +52,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="/Resume_2026.pdf"
+              href="/Manoj_Khatri_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
@@ -85,7 +85,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="/Resume_2026.pdf"
+                href="/Manoj_Khatri_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors text-center"
