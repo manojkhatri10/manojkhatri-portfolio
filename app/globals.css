@@ -1,29 +1,96 @@
+
 @import "tailwindcss";
 
+/* Enable class-based dark mode in Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==============================
+   LIGHT THEME
+================================ */
+
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --primary: #3b82f6;
-  --primary-light: #60a5fa;
-  --accent: #8b5cf6;
-  --card-bg: #111111;
-  --card-border: #1a1a1a;
+  color-scheme: light;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --accent: #7c3aed;
+
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --muted: #475569;
+  --muted-light: #64748b;
+  --surface: #f1f5f9;
+  --grid-color: rgba(15, 23, 42, 0.05);
 }
+
+/* ==============================
+   DARK THEME
+================================ */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #09090b;
+  --foreground: #f8fafc;
+  --primary: #60a5fa;
+  --primary-light: #93c5fd;
+  --accent: #a78bfa;
+
+  --card-bg: #111113;
+  --card-border: #27272a;
+  --muted: #a1a1aa;
+  --muted-light: #a1a1aa;
+  --surface: #18181b;
+  --grid-color: rgba(255, 255, 255, 0.035);
+}
+
+/* Tailwind theme utilities */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-card: var(--card-bg);
+  --color-border: var(--card-border);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+}
+
+/* ==============================
+   GLOBAL STYLES
+================================ */
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Scrollbar */
+::selection {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* ==============================
+   CUSTOM SCROLLBAR
+================================ */
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -34,22 +101,38 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--card-border);
-  border-radius: 4px;
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
 
-/* Gradient text */
+/* ==============================
+   GRADIENT EFFECTS
+================================ */
+
 .gradient-text {
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--accent),
+    #db2777
+  );
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Animated gradient border */
+.dark .gradient-text {
+  background-image: linear-gradient(
+    135deg,
+    #60a5fa,
+    #a78bfa,
+    #f472b6
+  );
+}
+
 .gradient-border {
   position: relative;
   background: var(--card-bg);
@@ -57,17 +140,25 @@ body {
 }
 
 .gradient-border::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: -1px;
-  border-radius: 17px;
+  border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  background: linear-gradient(
+    135deg,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
@@ -75,7 +166,21 @@ body {
   opacity: 1;
 }
 
-/* Glow effect */
+/* ==============================
+   GLASS EFFECT
+================================ */
+
+.glass-card {
+  background: color-mix(
+    in srgb,
+    var(--card-bg) 75%,
+    transparent
+  );
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
 .glow {
   box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
 }
@@ -84,42 +189,112 @@ body {
   box-shadow: 0 0 60px rgba(59, 130, 246, 0.25);
 }
 
-/* Animation classes */
+/* ==============================
+   BACKGROUND GRID
+================================ */
+
+.bg-grid {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(
+      to right,
+      var(--grid-color) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grid-color) 1px,
+      transparent 1px
+    );
+}
+
+/* ==============================
+   ANIMATIONS
+================================ */
+
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 .animate-float {
-  animation: float 3s ease-in-out infinite;
+  animation: float 4s ease-in-out infinite;
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.35);
+  }
 }
 
 .animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+  animation: pulse-glow 3s ease-in-out infinite;
 }
 
-/* Background grid pattern */
-.bg-grid {
-  background-size: 50px 50px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+@keyframes gradient-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* Noise texture overlay */
+.animate-gradient-rotate {
+  animation: gradient-rotate 8s linear infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* ==============================
+   NOISE TEXTURE
+================================ */
+
 .noise-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.02;
   z-index: 1000;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
