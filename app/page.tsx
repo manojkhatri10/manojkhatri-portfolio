@@ -1,4 +1,4 @@
-import ThemeToggle from "@/components/ThemeToggle";
+
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,9 +12,6 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <div className="fixed bottom-6 right-6 z-[100]">
-        <ThemeToggle />
-      </div>
       <Hero />
       <About />
       <Experience />
