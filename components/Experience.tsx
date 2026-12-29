@@ -1,171 +1,578 @@
+
 "use client";
 
-import { Building2, Calendar, ArrowUpRight, Sparkles } from "lucide-react";
+import { useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from "motion/react";
+
+import {
+  BriefcaseBusiness,
+  GraduationCap,
+  Building2,
+  Users,
+  Monitor,
+  CalendarDays,
+  MapPin,
+  ChevronDown,
+  TrendingUp,
+  ArrowUpRight,
+} from "lucide-react";
 
 const experiences = [
   {
-    company: "University of Akron Research Foundation",
-    team: "Support university-wide entrepreneurial initiatives including Starting Line, I-Corps, I-Pitch, and Spark Fund, helping early-stage founders turn ideas into scalable ventures.",
-    role: "Entrepreneurial Programs Intern",
-    period: "April 2025 - December 2026",
-    location: "Akron",
-    current: true,
-    color: "blue",
+    id: "graduate-ta",
+    icon: GraduationCap,
+    company: "The University of Akron",
+    team: "Department of Computer Science",
+    role: "Graduate Teaching Assistant",
+    period: "Starting January 2027",
+    location: "Akron, Ohio",
+    status: "Incoming",
+    color: "text-purple-600 dark:text-purple-400",
+    background: "bg-purple-500/10",
+    summary:
+      "Incoming graduate teaching assistant supporting undergraduate computer science education while pursuing a Master of Science in Computer Science.",
     achievements: [
       {
-        title: "Startup Program Operations",
-        description: "Coordinated execution of entrepreneurship initiatives (Starting Line, I-Corps, I-Pitch, Spark Fund), supporting 30+ startups per cohort through structured programming and mentorship workflows.",
-        impact: "30+ startups supported",
-        tags: ["Basecamp", "Program Coordination",],
-      },
-      {
-        title: "Participant Data Management",
-        description: "Maintained detailed records and engagement tracking for 80+ participants per semester, ensuring accurate reporting and program performance analysis using Excel and SharePoint.",
-        impact: "80+ participants tracked",
-        tags: ["Excel", "Sharepoint"],
-      },
-      {
-        title: "Interview Review & Evaluation",
-        description: "Reviewed and organized 550+ startup interviews per cohort, contributing to venture screening, cohort selection, and program optimization.",
-        impact: "550+ interviews reviewed",
-        tags: ["Interview Analysis", "Documentation"],
+        title: "Teaching Preparation",
+        description:
+          "Preparing to support undergraduate programming instruction through teaching assistant training and observation of computer science laboratory sessions.",
+        impact: "Teaching and instructional preparation",
+        tags: [
+          "Computer Science",
+          "Programming",
+          "Teaching",
+        ],
       },
     ],
   },
   {
+    id: "uarf",
+    icon: Building2,
+    company: "University of Akron Research Foundation",
+    team: "Entrepreneurial Programs",
+    role: "Entrepreneurial Programs Intern",
+    period: "Apr 2025 – Dec 2026",
+    location: "Akron, Ohio",
+    status: "Completed",
+    color: "text-blue-600 dark:text-blue-400",
+    background: "bg-blue-500/10",
+    summary:
+      "Supported university-wide entrepreneurial initiatives including Starting Line, I-Corps, I-Pitch, and Spark Fund, helping early-stage founders develop and validate their business ideas.",
+    achievements: [
+      {
+        title: "Startup Program Operations",
+        description:
+          "Coordinated entrepreneurship initiatives and supported startups through structured programming, mentorship workflows, and cohort management.",
+        impact: "30+ startups supported per cohort",
+        tags: [
+          "Basecamp",
+          "Program Coordination",
+          "Operations",
+        ],
+      },
+      {
+        title: "Participant Data Management",
+        description:
+          "Maintained participant records and engagement trackers, supporting accurate reporting and program performance analysis using Excel and SharePoint.",
+        impact: "80+ participants tracked per semester",
+        tags: [
+          "Microsoft Excel",
+          "SharePoint",
+          "Data Management",
+        ],
+      },
+      {
+        title: "Interview Review & Evaluation",
+        description:
+          "Reviewed and organized startup customer discovery interviews, contributing to program evaluation and documentation.",
+        impact: "550+ interviews reviewed per cohort",
+        tags: [
+          "Interview Analysis",
+          "Documentation",
+          "Reporting",
+        ],
+      },
+      {
+        title: "Digital Process Improvement",
+        description:
+          "Supported the migration of entrepreneurship application forms from Weebly to Microsoft Forms and SharePoint, improving program application management.",
+        impact: "Streamlined application workflows",
+        tags: [
+          "Microsoft Forms",
+          "SharePoint",
+          "Process Improvement",
+        ],
+      },
+    ],
+  },
+  {
+    id: "goodyear",
+    icon: Users,
     company: "The University of Akron",
-    team: "Goodyear Driving Oppotunity Schlorship",
+    team: "Goodyear Driving Opportunity Scholarship",
     role: "Peer Mentor",
-    period: "August 2025 - December 2026",
-    location: "Akron",
-    current: true,
-    color: "purple",
+    period: "Aug 2025 – Dec 2026",
+    location: "Akron, Ohio",
+    status: "Completed",
+    color: "text-emerald-600 dark:text-emerald-400",
+    background: "bg-emerald-500/10",
+    summary:
+      "Supported Goodyear Scholars through individualized academic mentorship, progress monitoring, and student development initiatives.",
     achievements: [
       {
         title: "Personalized Academic Mentorship",
-        description: "Conducted 10–15 hrs/week one-on-one mentoring sessions with Goodyear Scholars, developing personalized academic success plans focused on goal setting, time management, and study strategies.",
+        description:
+          "Conducted individual mentoring sessions focused on academic goal setting, time management, study strategies, and student success.",
         impact: "Individualized student support",
-        tags: ["Mentorship", "Goal Setting", "Academic Coaching"],
+        tags: [
+          "Mentorship",
+          "Academic Coaching",
+          "Goal Setting",
+        ],
       },
       {
-        title: "Progress Tracking & Performance Evaluation",
-        description: "Monitored short-term and long-term academic goals, documented session reports and submitted end-of-semester progress evaluations to ensure scholar accountability and measurable growth.",
+        title: "Progress Tracking & Evaluation",
+        description:
+          "Monitored academic goals, documented mentoring sessions, and prepared progress evaluations to support scholar development.",
         impact: "Structured performance tracking",
-        tags: ["Progress Monitoring", "Reporting", "Student Development"],
+        tags: [
+          "Progress Monitoring",
+          "Reporting",
+          "Student Development",
+        ],
       },
       {
         title: "Workshop & Program Support",
-        description: "Assisted in organizing and facilitating academic workshops and development programs, collaborating with the Office of Academic and Retention Support to enhance scholar engagement.",
-        impact: "Enhanced student engagement",
-        tags: ["Workshop Facilitation", "Collaboration", "Communication"],
+        description:
+          "Collaborated with the Office of Academic and Retention Support to promote academic workshops, development programs, and scholar engagement.",
+        impact: "Student engagement and collaboration",
+        tags: [
+          "Communication",
+          "Collaboration",
+          "Leadership",
+        ],
+      },
+    ],
+  },
+  {
+    id: "testing-center",
+    icon: Monitor,
+    company: "The University of Akron",
+    team: "Computer-Based Testing Center",
+    role: "Student Assistant",
+    period: "Apr 2024 – Aug 2024",
+    location: "Akron, Ohio",
+    status: "Completed",
+    color: "text-amber-600 dark:text-amber-400",
+    background: "bg-amber-500/10",
+    summary:
+      "Supported computer-based testing operations by preparing workstations, maintaining testing readiness, and assisting with secure examination procedures.",
+    achievements: [
+      {
+        title: "Computer Lab Readiness",
+        description:
+          "Prepared computer workstations and verified hardware readiness to support reliable computer-based examination sessions.",
+        impact: "50+ computers prepared",
+        tags: [
+          "Hardware",
+          "IT Support",
+          "Troubleshooting",
+        ],
+      },
+      {
+        title: "Testing Operations",
+        description:
+          "Assisted with testing center operations and the secure handling of examination materials.",
+        impact: "Reliable testing environment",
+        tags: [
+          "Technical Support",
+          "Operations",
+          "Attention to Detail",
+        ],
       },
     ],
   },
 ];
 
 export default function Experience() {
+  const reduceMotion = useReducedMotion();
+
+  const [expanded, setExpanded] = useState<string[]>([
+    "uarf",
+  ]);
+
+  const toggleExperience = (id: string) => {
+    setExpanded((previous) =>
+      previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id]
+    );
+  };
+
   return (
-    <section id="experience" className="relative py-24 sm:py-32">
-      {/* Background */}
-      <div className="absolute inset-0 bg-[#080808]" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-16 sm:mb-20">
-          <span className="inline-block px-4 py-2 bg-purple-500/10 text-purple-400 text-sm font-semibold rounded-full mb-4">
-            EXPERIENCE
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="relative overflow-hidden
+        bg-background py-24 sm:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute
+          -left-40 top-20 h-96 w-96 rounded-full
+          bg-blue-500/5 blur-[120px]"
+      />
+
+      <div
+        className="relative mx-auto max-w-6xl
+          px-6 sm:px-10 lg:px-16"
+      >
+        {/* Section heading */}
+        <motion.div
+          initial={
+            reduceMotion
+              ? false
+              : { opacity: 0, y: 25 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-14 text-center sm:mb-20"
+        >
+          <span
+            className="mb-4 inline-flex items-center
+              gap-2 rounded-full border border-primary/20
+              bg-primary/5 px-4 py-2 text-xs
+              font-semibold tracking-widest text-primary"
+          >
+            <BriefcaseBusiness size={15} />
+            03 / EXPERIENCE
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
-            Where I&apos;ve{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
-              Made Impact
+
+          <h2
+            id="experience-heading"
+            className="mb-5 text-4xl font-bold
+              tracking-tight text-foreground
+              sm:text-5xl lg:text-6xl"
+          >
+            Experience That{" "}
+            <span className="gradient-text">
+              Matters.
             </span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-          Building skills in program operations, startup support, and mentorship through hands-on internship and campus leadership experiences
+
+          <p
+            className="mx-auto max-w-2xl
+              text-base leading-relaxed
+              text-muted sm:text-lg"
+          >
+            Professional growth through meaningful
+            work, technical problem-solving,
+            collaboration, and student leadership.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Experience Timeline */}
-        <div className="space-y-12">
-          {experiences.map((exp, expIndex) => (
-            <div 
-              key={expIndex} 
-              className="relative"
-            >
-              {/* Company Card */}
-              <div className={`relative overflow-hidden bg-gradient-to-br from-[#111] to-[#0d0d0d] border border-white/5 rounded-3xl p-6 sm:p-8 lg:p-10`}>
-                {/* Decorative gradient */}
-                <div className={`absolute top-0 right-0 w-96 h-96 bg-${exp.color}-500/5 rounded-full blur-3xl`} />
-                
-                {/* Header */}
-                <div className="relative flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8 pb-8 border-b border-white/5">
-                  <div className="flex items-start gap-5">
-                    <div className={`hidden sm:flex w-16 h-16 bg-gradient-to-br from-${exp.color}-500 to-${exp.color}-600 rounded-2xl items-center justify-center shrink-0 shadow-lg shadow-${exp.color}-500/20`}>
-                      <Building2 className="w-8 h-8 text-white" />
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-3 mb-2">
-                        <h3 className="text-2xl sm:text-3xl font-bold text-white">{exp.company}</h3>
-                        {exp.current && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-semibold rounded-full border border-emerald-500/20">
-                            <Sparkles className="w-3 h-3" />
-                            Current
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xl text-white font-medium mb-1">{exp.role}</p>
-                      <p className="text-gray-500">{exp.team}</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-2 text-gray-400 text-sm bg-white/5 px-4 py-2 rounded-full w-fit">
-                    <Calendar className="w-4 h-4" />
-                    <span className="font-medium">{exp.period}</span>
-                  </div>
+        {/* Experience timeline */}
+        <div className="relative space-y-8">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-12
+              left-6 top-8 hidden w-px
+              bg-linear-to-b from-purple-500/50
+              via-blue-500/30 to-transparent
+              sm:block"
+          />
+
+          {experiences.map((exp, index) => {
+            const Icon = exp.icon;
+            const isExpanded = expanded.includes(exp.id);
+
+            return (
+              <motion.article
+                key={exp.id}
+                initial={
+                  reduceMotion
+                    ? false
+                    : { opacity: 0, y: 25 }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{
+                  once: true,
+                  amount: 0.1,
+                }}
+                transition={{
+                  duration: 0.5,
+                  delay: reduceMotion
+                    ? 0
+                    : index * 0.08,
+                }}
+                className="relative flex
+                  items-start gap-5"
+              >
+                {/* Timeline icon */}
+                <div
+                  className={`relative z-10 hidden
+                    h-12 w-12 shrink-0
+                    items-center justify-center
+                    rounded-xl border border-border
+                    bg-card sm:flex ${exp.color}`}
+                >
+                  <Icon size={23} />
                 </div>
 
-                {/* Achievements Grid */}
-                <div className="relative grid sm:grid-cols-2 gap-4 sm:gap-6">
-                  {exp.achievements.map((achievement, achIndex) => (
+                {/* Experience card */}
+                <div
+                  className="min-w-0 flex-1
+                    overflow-hidden rounded-3xl
+                    border border-border bg-card
+                    transition-colors
+                    hover:border-primary/30"
+                >
+                  <div className="p-6 sm:p-8">
                     <div
-                      key={achIndex}
-                      className="group p-5 sm:p-6 bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-white/10 rounded-2xl transition-all duration-300"
+                      className="flex flex-col gap-5
+                        lg:flex-row lg:items-start
+                        lg:justify-between"
                     >
-                      <div className="flex items-start justify-between gap-4 mb-3">
-                        <h4 className="font-semibold text-white text-lg leading-tight">
-                          {achievement.title}
-                        </h4>
-                        <ArrowUpRight className="w-5 h-5 text-gray-600 group-hover:text-blue-400 transition-colors shrink-0" />
-                      </div>
-                      
-                      <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                        {achievement.description}
-                      </p>
-                      
-                      <div className="flex flex-wrap items-center gap-2 mb-4">
-                        {achievement.tags.map((tag, tagIndex) => (
+                      <div className="flex gap-4">
+                        <div
+                          className={`flex h-12 w-12
+                            shrink-0 items-center
+                            justify-center rounded-xl
+                            sm:hidden
+                            ${exp.background}
+                            ${exp.color}`}
+                        >
+                          <Icon size={23} />
+                        </div>
+
+                        <div className="min-w-0">
                           <span
-                            key={tagIndex}
-                            className="px-2.5 py-1 bg-blue-500/10 text-blue-400 text-xs font-medium rounded-lg"
+                            className={`mb-3 inline-flex
+                              rounded-full px-3 py-1
+                              text-xs font-semibold
+                              ${
+                                exp.status === "Incoming"
+                                  ? "bg-purple-500/10 text-purple-600 dark:text-purple-400"
+                                  : "bg-surface text-muted"
+                              }`}
                           >
-                            {tag}
+                            {exp.status}
                           </span>
-                        ))}
+
+                          <h3
+                            className="text-xl
+                              font-bold text-foreground
+                              sm:text-2xl"
+                          >
+                            {exp.role}
+                          </h3>
+
+                          <p
+                            className={`mt-2
+                              font-semibold ${exp.color}`}
+                          >
+                            {exp.company}
+                          </p>
+
+                          <p
+                            className="mt-1 text-sm
+                              text-muted"
+                          >
+                            {exp.team}
+                          </p>
+                        </div>
                       </div>
-                      
-                      <div className="pt-3 border-t border-white/5">
-                        <span className="text-emerald-400 text-sm font-semibold">
-                          ↗ {achievement.impact}
-                        </span>
+
+                      <div
+                        className="space-y-2
+                          text-sm text-muted"
+                      >
+                        <div
+                          className="flex items-center
+                            gap-2"
+                        >
+                          <CalendarDays
+                            size={16}
+                            className="shrink-0"
+                          />
+                          {exp.period}
+                        </div>
+
+                        <div
+                          className="flex items-center
+                            gap-2"
+                        >
+                          <MapPin size={16} />
+                          {exp.location}
+                        </div>
                       </div>
                     </div>
-                  ))}
+
+                    <p
+                      className="mt-6 leading-relaxed
+                        text-muted"
+                    >
+                      {exp.summary}
+                    </p>
+                  </div>
+
+                  {/* Expandable accomplishments */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        id={`details-${exp.id}`}
+                        initial={
+                          reduceMotion
+                            ? false
+                            : { height: 0, opacity: 0 }
+                        }
+                        animate={{
+                          height: "auto",
+                          opacity: 1,
+                        }}
+                        exit={{
+                          height: 0,
+                          opacity: 0,
+                        }}
+                        transition={{
+                          duration: reduceMotion
+                            ? 0
+                            : 0.3,
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <div
+                          className="grid gap-4
+                            px-6 pb-6 sm:grid-cols-2
+                            sm:px-8 sm:pb-8"
+                        >
+                          {exp.achievements.map(
+                            (achievement) => (
+                              <div
+                                key={achievement.title}
+                                className="group
+                                  rounded-2xl border
+                                  border-border
+                                  bg-surface/50 p-5
+                                  transition-colors
+                                  hover:border-primary/30"
+                              >
+                                <div
+                                  className="mb-3 flex
+                                    items-start
+                                    justify-between gap-3"
+                                >
+                                  <h4
+                                    className="font-bold
+                                      text-foreground"
+                                  >
+                                    {achievement.title}
+                                  </h4>
+
+                                  <ArrowUpRight
+                                    aria-hidden="true"
+                                    size={18}
+                                    className="shrink-0
+                                      text-muted
+                                      group-hover:text-primary"
+                                  />
+                                </div>
+
+                                <p
+                                  className="text-sm
+                                    leading-relaxed
+                                    text-muted"
+                                >
+                                  {achievement.description}
+                                </p>
+
+                                <div
+                                  className="mt-4 flex
+                                    flex-wrap gap-2"
+                                >
+                                  {achievement.tags.map(
+                                    (tag) => (
+                                      <span
+                                        key={tag}
+                                        className="rounded-md
+                                          bg-primary/10
+                                          px-2.5 py-1
+                                          text-xs
+                                          font-medium
+                                          text-primary"
+                                      >
+                                        {tag}
+                                      </span>
+                                    )
+                                  )}
+                                </div>
+
+                                <div
+                                  className="mt-4 flex
+                                    items-start gap-2
+                                    border-t border-border
+                                    pt-4 text-sm
+                                    font-semibold
+                                    text-emerald-700
+                                    dark:text-emerald-400"
+                                >
+                                  <TrendingUp
+                                    size={17}
+                                    className="shrink-0"
+                                  />
+                                  {achievement.impact}
+                                </div>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Expand/collapse button */}
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={`details-${exp.id}`}
+                    onClick={() =>
+                      toggleExperience(exp.id)
+                    }
+                    className="flex w-full
+                      items-center justify-center
+                      gap-2 border-t border-border
+                      bg-surface/40 px-5 py-4
+                      text-sm font-semibold text-muted
+                      transition-colors
+                      hover:bg-surface
+                      hover:text-primary"
+                  >
+                    {isExpanded
+                      ? "Show less"
+                      : "View experience details"}
+
+                    <motion.span
+                      animate={{
+                        rotate: isExpanded ? 180 : 0,
+                      }}
+                      transition={{
+                        duration: reduceMotion
+                          ? 0
+                          : 0.2,
+                      }}
+                    >
+                      <ChevronDown size={17} />
+                    </motion.span>
+                  </button>
                 </div>
-              </div>
-            </div>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

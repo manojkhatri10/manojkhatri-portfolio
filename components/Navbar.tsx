@@ -20,8 +20,9 @@ import ThemeToggle from "@/components/ThemeToggle";
 const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-    { name: "Education", href: "#education" },
+  { name: "Education", href: "#education" },
   { name: "Experience", href: "#experience" },
+  { name: "Achievements", href: "#achievements" },
   { name: "Projects", href: "#projects" },
   { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
@@ -116,7 +117,7 @@ export default function Navbar() {
   // Close mobile menu when switching to desktop
   useEffect(() => {
     const mediaQuery = window.matchMedia(
-      "(min-width: 1024px)"
+      "(min-width: 1280px)"
     );
 
     const handleChange = () => {
@@ -157,7 +158,7 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="mx-auto flex h-20 max-w-7xl
           items-center justify-between px-6
-          sm:px-10 lg:px-12"
+          sm:px-10 xl:px-12"
       >
         {/* Personal branding */}
         <motion.a
@@ -202,7 +203,7 @@ export default function Navbar() {
         </motion.a>
 
         {/* Desktop navigation */}
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {navLinks.map((link) => {
             const isActive =
               activeSection === link.href.substring(1);
@@ -272,7 +273,7 @@ export default function Navbar() {
               text-sm font-semibold text-white
               shadow-md shadow-blue-600/15
               transition-colors hover:bg-blue-700
-              lg:inline-flex"
+              xl:inline-flex"
           >
             Resume
             <ArrowUpRight size={16} />
@@ -300,7 +301,7 @@ export default function Navbar() {
               justify-center rounded-xl border
               border-border bg-card text-foreground
               transition-colors hover:text-primary
-              lg:hidden"
+              xl:hidden"
           >
             <AnimatePresence
               mode="wait"
@@ -351,7 +352,7 @@ export default function Navbar() {
             }}
             className="overflow-hidden border-t
               border-border bg-background
-              lg:hidden"
+              xl:hidden"
           >
             <div
               className="mx-auto max-h-[calc(100dvh-80px)]
